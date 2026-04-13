@@ -1,3 +1,7 @@
+/* Tool: Claude (model: Sonnet 4.5), date: 2026-03-02
+Scope: Generate a retrieval service based on pagination
+Ron's review: I validated correctness */
+
 const API_BASE = "http://localhost:3001/questions";
 
 async function handleResponse(res) {

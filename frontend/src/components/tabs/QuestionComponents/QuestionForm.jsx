@@ -1,3 +1,7 @@
+// Tool: Claude (model: Sonnet 4.5), date: 2026-04-10
+// Scope: Change the existing category selection (string input) to a multi-select buton version
+// Ron's review: I read through and tested the code to ensure it doesn't affect other existing components.
+
 import { useState } from "react";
 import {createQuestion, uploadQuestions} from "../../../services/questionService"
 import { CATEGORIES } from "../../constants/categories";

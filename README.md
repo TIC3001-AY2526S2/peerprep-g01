@@ -6,8 +6,6 @@
 
 # PeerPrep
 
-A FastAPI-based microservice for managing coding questions with support for CRUD operations, search, and pagination. Built with React frontend for a modern user interface.
-
 ## Tech Stack
 
 ### Backend
@@ -102,9 +100,16 @@ The frontend will start on:
 - **Frontend UI**: http://localhost:5173
 - **User Service API**: http://localhost:3000/docs
 - **Question Service API**: http://localhost:3001/docs
+- **Collaboration Service API**: http://localhost:3003/docs ​
 
 ## Environment Variables
 
 | Variable       | Description                     | Example                                          |
 | -------------- | ------------------------------- | ------------------------------------------------ |
 | `DB_CLOUD_URI` | MongoDB Atlas connection string | `mongodb+srv://user:pass@cluster.mongodb.net/db` |
+
+## AI Declaration
+```https://github.com/TIC3001-AY2526S2/peerprep-g01/blob/main/ai/usage-log.md```
+
+## Citation
+User service took reference from `https://github.com/TIC3001/UserService`

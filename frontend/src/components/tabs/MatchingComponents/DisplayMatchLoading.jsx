@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-const TIMEOUT_SECONDS = 60;
+const TIMEOUT_SECONDS = 20;
 const AUTO_NAVIGATE_DELAY = 3000; // 2 seconds to see the "Match Found" screen
 
 export default function DisplayMatchLoading({ matchCriteria, matchResult, onClose, onRetry, onTimeout }) {
@@ -46,7 +46,7 @@ export default function DisplayMatchLoading({ matchCriteria, matchResult, onClos
         }, 1000);
 
         return () => clearInterval(interval);
-    }, [matchCriteria, matchResult, onTimeout]);
+    }, [matchCriteria, matchResult]);
 
     if (!matchCriteria) return null;
 

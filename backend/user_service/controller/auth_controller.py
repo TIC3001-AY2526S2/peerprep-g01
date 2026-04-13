@@ -34,6 +34,7 @@ async def handle_login(email: str, password: str) -> dict:
         access_token = jwt.encode(
             {
                 "id": str(user["_id"]),
+                "isAdmin": user.get("isAdmin", False),
                 "exp": datetime.now(timezone.utc) + timedelta(days=1),  # "1d"
             },
             os.environ["JWT_SECRET"],

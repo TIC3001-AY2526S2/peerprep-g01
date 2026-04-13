@@ -1,3 +1,7 @@
+/* Tool: ChatGPT (model: GPT-5.3), date: 2026-04-01
+Scope: Fix a bug when I refresh, the user gets logged out
+Ron's review: Verified and tested the fix */
+
 import { createContext, useContext, useState } from "react";
 import { logoutUser } from "../../services/userService";
 

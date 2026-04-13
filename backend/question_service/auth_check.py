@@ -1,60 +1,42 @@
-import httpx
 import os
+import jwt
 from fastapi import Header, HTTPException
+from typing import Dict
 
-USER_SERVICE_VERIFY_TOKEN_URL = os.getenv("USER_SERVICE_VERIFY_TOKEN_URL")
-USER_SERVICE_VERIFY_ADMIN_URL = os.getenv("USER_SERVICE_VERIFY_ADMIN_URL")
+# Load secret from environment
+JWT_SECRET = os.getenv("JWT_SECRET")
+JWT_ALGORITHM = os.getenv("JWT_ALGORITHM", "HS256")
 
-async def verify_access_token(authorization: str = Header(None)):
+async def verify_access_token(authorization: str = Header(None)) -> Dict:
     if not authorization:
         raise HTTPException(status_code=401, detail="No token provided")
 
-    async with httpx.AsyncClient() as client:
-        try:
-            response = await client.get(USER_SERVICE_VERIFY_TOKEN_URL, headers={"Authorization": authorization})
-        except httpx.RequestError:
-            raise HTTPException(status_code=503, detail="User Service is unreachable")
+    try:
+        scheme, token = authorization.split()
+        if scheme.lower() != "bearer":
+            raise ValueError
+    except (ValueError, AttributeError):
+        raise HTTPException(status_code=401, detail="Invalid authorization header format")
 
-    if response.status_code != 200:
-        raise HTTPException(status_code=401, detail="Invalid session")
+    try:
+        payload = jwt.decode(token, JWT_SECRET, algorithms=[JWT_ALGORITHM])
 
-    full_payload = response.json()
+        if not (payload.get("username") or payload.get("id") or payload.get("sub")):
+            raise HTTPException(status_code=401, detail="Invalid token payload")
 
-    user_data = full_payload.get("data")
+        return payload
 
-    if user_data is None:
-        user_data = full_payload
+    except jwt.ExpiredSignatureError:
+        raise HTTPException(status_code=401, detail="Token has expired")
+    except jwt.InvalidTokenError:
+        raise HTTPException(status_code=401, detail="Invalid token")
 
-    if not user_data or not (user_data.get("username") or user_data.get("id")):
-        raise HTTPException(status_code=401, detail="Could not retrieve user profile")
+async def verify_is_admin(authorization: str = Header(None)) -> Dict:
+    payload = await verify_access_token(authorization)
+    print(f"DEBUG: Decoded JWT Payload: {payload}")
+    is_admin = payload.get("isAdmin", False)
 
-    return user_data
-
-
-async def verify_is_admin(authorization: str = Header(None)):
-    if not authorization:
-        raise HTTPException(status_code=401, detail="No token provided")
-
-    async with httpx.AsyncClient() as client:
-        try:
-            response = await client.get(USER_SERVICE_VERIFY_ADMIN_URL, headers={"Authorization": authorization})
-        except httpx.RequestError:
-            raise HTTPException(status_code=503, detail="User Service is unreachable")
-
-    if response.status_code != 200:
-        raise HTTPException(status_code=401, detail="Invalid session")
-
-    # 1. Get the full JSON body
-    full_payload = response.json()
-
-    # 2. Try to find 'isAdmin' in the top level OR inside a 'data' key
-    # This handles BOTH: {"isAdmin": true} AND {"data": {"isAdmin": true}}
-    is_admin = full_payload.get("isAdmin")
-    if is_admin is None and "data" in full_payload:
-        is_admin = full_payload.get("data", {}).get("isAdmin")
-
-    # 3. Final Check
     if not is_admin:
         raise HTTPException(status_code=403, detail="Admin access required")
 
-    return full_payload
+    return payload
