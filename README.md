@@ -108,3 +108,5 @@ The frontend will start on:
 | Variable       | Description                     | Example                                          |
 | -------------- | ------------------------------- | ------------------------------------------------ |
 | `DB_CLOUD_URI` | MongoDB Atlas connection string | `mongodb+srv://user:pass@cluster.mongodb.net/db` |
+
+## AI Declaration

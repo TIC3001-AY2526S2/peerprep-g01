@@ -1,3 +1,7 @@
+/* Tool: Claude (model: Sonnet 4.5), date: 2026-04-11
+Scope: Generate cursor widget for frontend
+Ron's review: I checked through the code, making sure that there are no bugs and tested it by running the frontend */
+
 import { useParams, useLocation, useNavigate } from "react-router-dom";
 import React, { useEffect, useRef, useMemo, useState } from "react";
 import { socket } from "../../services/collaborationService";

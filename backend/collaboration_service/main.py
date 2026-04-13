@@ -1,3 +1,7 @@
+# Tool: Claude (model: Sonnet 4.5), date: 2026-04-11
+# Scope: Build a cursor event for collaboration
+# Ron's review: I tested and validated correctness
+
 import os
 import json
 import httpx
