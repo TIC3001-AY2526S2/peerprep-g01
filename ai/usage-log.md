@@ -6,7 +6,7 @@ Claude
 # Prompt/Command:
 The prompt was to generate a retrieval service based on pagination
 # Output Summary:
-getQuestions function in questionService.js
+- getQuestions function in questionService.js
 # Action Taken:
 - [X] Accepted as-is
 # Ron's Notes:
@@ -37,6 +37,19 @@ Added session storage to save auth in frontend AuthContext.js
 - [X] Accepted as-is
 # Ron's Notes:
 I tested the fix, verified that it works and learnt about session storage.
+
+# Date/Time:
+2026-04-08 10:20
+# Tool:
+Claude
+# Prompt/Command:
+Given an example set of coding questions, generate a json containing 100 questions with reference from leetcode.
+# Output Summary:
+- 104 questions in `backend/question_service/database/questions.json`
+# Action Taken:
+- [X] Accepted as-is
+# Ron's Notes:
+I uploaded the json and verified that it was working.
 
 # Date/Time:
 2026-04-10 23:20
