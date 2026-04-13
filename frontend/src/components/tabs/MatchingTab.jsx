@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback} from "react";
 import RejoinSession from "./MatchingComponents/RejoinSession";
 import DisplayMatchLoading from "./MatchingComponents/DisplayMatchLoading";
 import MatchSelector from "./MatchingComponents/MatchSelector";
@@ -108,6 +108,21 @@ const handleDismissSession = () => {
     });
   };
 
+  const handleTimeout = useCallback(() => {
+    closeMatchingSocket(wsRef.current);
+  }, []);  // wsRef is a ref, stable by nature — no deps needed
+
+  const handleClose = useCallback(() => {
+    closeMatchingSocket(wsRef.current);
+    setPayload(null);
+  }, []);
+
+  const handleRetry = useCallback(() => {
+    closeMatchingSocket(wsRef.current);
+    setMatchResult(null);
+    setPayload((prev) => ({ ...prev }));  // avoid closing over stale payload
+  }, []);
+
   return (
     <>
       <MatchSelector
@@ -130,16 +145,9 @@ const handleDismissSession = () => {
       <DisplayMatchLoading
         matchCriteria={payload}
         matchResult={matchResult}
-        onTimeout={() => closeMatchingSocket(wsRef.current)}
-        onClose={() => {
-          closeMatchingSocket(wsRef.current);
-          setPayload(null);
-        }}
-        onRetry={() => {
-          closeMatchingSocket(wsRef.current);
-          setMatchResult(null);
-          setPayload({ ...payload });
-        }}
+        onTimeout={handleTimeout}
+        onClose={handleClose}
+        onRetry={handleRetry}
       />
     </>
   );

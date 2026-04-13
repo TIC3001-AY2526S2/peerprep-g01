@@ -78,3 +78,15 @@ The prompt was to add a cursor widget (frontend & backend) for collaborative ses
 # Ron's Notes:
 I edited the file manually by looking, ensuring that there are no unnecessary codes. Also tested to ensure that nothing else is affected by the new cursor widget.
 
+# Date/Time:
+2026-04-14 00:10
+# Tool:
+Claude
+# Prompt/Command:
+The prompt was to debug an issue where the "retry" pop up refreshes.
+# Output Summary:
+- The session-check useEffect triggered a re-render that gave onTimeout a new reference on every mount, restarting the timer; fixed by stabilizing it with useCallback and reading it via a ref inside the timer effect.
+# Action Taken:
+- [X] Accepted as-is
+# Ron's Notes:
+Tested the fix, verified that it works and that other components were not affected.
